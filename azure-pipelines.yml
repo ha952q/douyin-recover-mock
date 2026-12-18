@@ -1,0 +1,33 @@
+# Azure Pipelines 构建配置
+# 用免费 macOS 编译机跑 Theos，编译抖音身份验证模拟 deb
+# 与 GitHub Actions 版功能一致：clone Theos → make → 产出 deb
+
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: 'macos-14'
+
+steps:
+  - checkout: self
+
+  - script: |
+    git clone --depth 1 https://github.com/theos/theos.git "$PWD/theos"
+    cd "$PWD/theos"
+    ./tools/install.sh || true
+  displayName: '安装 Theos 工具链'
+
+  - script: |
+    export THEOS="$PWD/theos"
+    cd "$PWD"
+    make
+  displayName: '编译 deb'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      pathtoPublish: '.theos/douyin-recover-id-mock.deb'
+      artifactName: 'douyin-recover-id-mock.deb'
+    displayName: '发布 deb 构建产物'
