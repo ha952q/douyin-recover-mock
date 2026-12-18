@@ -1,0 +1,15 @@
+# Theos / 编译产物
+.theos/
+*.deb
+*.plist
+*.o
+*.dylib
+*.framework/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地环境
+.env
+local.env

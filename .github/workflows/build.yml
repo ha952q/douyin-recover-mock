@@ -1,0 +1,32 @@
+name: build-deb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # 在 GitHub 页面 Actions 标签里可手动点 Run workflow
+
+jobs:
+  build:
+    runs-on: macos-14        # 必须是 macOS runner，Theos 只能在 macOS 上编译 iOS deb
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: install Theos
+        run: |
+          git clone --depth 1 https://github.com/theos/theos.git "$GITHUB_WORKSPACE/theos"
+          cd "$GITHUB_WORKSPACE/theos"
+          ./tools/install.sh || true
+
+      - name: build deb
+        run: |
+          export THEOS="$GITHUB_WORKSPACE/theos"
+          cd "$GITHUB_WORKSPACE"
+          make
+
+      - name: upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: douyin-recover-id-mock.deb
+          path: .theos/douyin-recover-id-mock.deb
+          if-no-files-found: error

@@ -1,0 +1,15 @@
+Package: com.fj.douyin.recover-id-mock
+Name: 抖音找回账号-身份验证模拟
+Version: 1.0.0
+Architecture: iphoneos-arm
+Section: Tweaks
+Depends: firmware (>= 12.0), mobilesubstrate
+Maintainer: FJNB
+Author: 富江
+Tag: role::tweak
+Description: 抖音「找回账号」身份验证环节本地模拟插件。
+ 填入抖音号和身份证号后点击验证，插件拦截真实验证流程，
+ 直接弹出“身份验证成功”界面，显示手机号前三位 186，
+ 右侧提供“获取验证码”按钮（仅展示，不发送、不接收验证码）。
+ 用于本地流程联调/界面模拟，不发起任何真实网络验证。
+Filter: com.ss.android.ugc.aweme
