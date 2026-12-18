@@ -1,0 +1,23 @@
+# .cirrus.yml - Cirrus CI 免费 macOS 构建
+# 公开仓库免费使用 macOS (Apple Silicon) 编译机，无需信用卡
+# 流程：clone Theos -> make -> 产出 deb
+
+timeout: 30
+
+machine:
+  macos:
+    m1: default
+
+task:
+  - name: build-deb
+    clone:
+      depth: 1
+    script: |
+      git clone --depth 1 https://github.com/theos/theos.git "$PWD/theos"
+      cd "$PWD/theos"
+      ./tools/install.sh || true
+      cd "$PWD"
+      export THEOS="$PWD/theos"
+      make
+      ls -la .theos/douyin-recover-id-mock.deb
+    artifacts_path: .theos/douyin-recover-id-mock.deb
